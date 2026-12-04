@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "loopzip"
+version = "0.1.0"
+description = "Training-free visual token compression for looped vision-language models"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "licenses/*.txt", "THIRD_PARTY_NOTICES.md"]
+dependencies = ["pillow>=10"]
+
+[project.optional-dependencies]
+transformers = [
+  "torch>=2.9", "torchvision", "transformers>=5.15.1,<6",
+  "accelerate>=1.8", "safetensors>=0.5", "numpy>=1.26",
+]
+prepare = ["pandas>=2.2", "pyarrow>=16"]
+
+[project.scripts]
+loopzip = "loopzip.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["loopzip*"]
