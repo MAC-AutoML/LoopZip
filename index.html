@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LoopZip · Visual Token Compression for Efficient Looped Vision-Language Models</title>
+  <meta name="description" content="LoopZip is a training-free visual token compression method for looped vision-language models. Explore the paper, method, code and benchmark results.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/site.js"></script>
+</head>
+<body>
+  <div class="progress-bar" id="progress-bar" aria-hidden="true"></div>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="topbar wrap" aria-label="Main navigation">
+      <a class="logo" href="./"><span class="logo-icon" aria-hidden="true"><i></i><i></i><i></i></span>Loop<span>Zip</span></a>
+      <div class="navlinks">
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#citation">Citation</a>
+        <a href="https://github.com/MAC-AutoML/LoopZip" class="nav-github" target="_blank" rel="noopener">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero-band" aria-labelledby="title">
+      <div class="hero wrap">
+        <div class="hero-copy">
+          <div class="pill-row">
+            <span class="pill indigo-pill">arXiv:2611.22728</span>
+            <span class="pill soft-pill">Training-Free · Looped VLMs</span>
+          </div>
+          <h1 id="title">Visual token compression for <span>looped VLMs</span></h1>
+          <p class="intro">LoopZip eliminates redundant visual computation in looped vision-language models without additional training—leveraging two calls of a shared attention layer to select tokens and fit a joint value correction.</p>
+          <p class="authors"><span>Weizhong Huang</span>, <span>Zhicheng Liu</span>, <span>Yan Zhang</span>, <span>Fei Chao</span>, <span>Xiawu Zheng</span>, <span>Liujuan Cao</span></p>
+          <p class="affiliation">Xiamen University</p>
+          <div class="actions">
+            <a href="https://arxiv.org/abs/2611.22728" class="button primary" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              View on arXiv
+            </a>
+            <a href="https://arxiv.org/pdf/2611.22728" class="button" target="_blank" rel="noopener">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Paper PDF
+            </a>
+            <a href="https://github.com/MAC-AutoML/LoopZip" class="button" target="_blank" rel="noopener">
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+              View Code
+            </a>
+          </div>
+        </div>
+        <figure class="hero-art zoomable" data-caption="Minimalist editorial illustration of visual image-patch tiles passing through two frosted-glass observation planes into a compact sequence of retained tokens.">
+          <img src="assets/visual-token-mosaic.webp" alt="Minimalist 5x5 grid of matte visual patch tiles sending hairline threads through two frosted-glass observation planes into a compact row of retained tokens." width="1680" height="685" fetchpriority="high">
+          <figcaption>
+            <span><i class="swatch patch-swatch" aria-hidden="true"></i>Salient patches</span>
+            <span><i class="swatch retained-swatch" aria-hidden="true"></i>Retained tokens</span>
+            <span class="zoom-pill" aria-hidden="true">Zoom</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="stats-wrap">
+      <dl class="stats wrap">
+        <div class="stat">
+          <dt>97.16% <span class="stat-badge">+2.54% vs. best</span></dt>
+          <dd>Vanilla performance retained at 50% pruning on LoopVL-1B</dd>
+        </div>
+        <div class="stat">
+          <dt>2.47× <span class="stat-badge">vLLM · H20</span></dt>
+          <dd>End-to-end inference speedup at 87.5% pruning (8,192 tokens)</dd>
+        </div>
+        <div class="stat">
+          <dt>58.98% <span class="stat-badge">3.94 GiB peak</span></dt>
+          <dd>Lower peak allocated GPU memory on Hugging Face Transformers</dd>
+        </div>
+      </dl>
+    </div>
+
+    <section class="section wrap reveal" id="method">
+      <p class="eyebrow">Methodology</p>
+      <h2 class="section-title">How LoopZip works</h2>
+      <p class="section-lede">A shared attention layer can attend to different visual regions each time it executes. LoopZip uses its first two invocations to pick one consistent token set and jointly compensate retained values for all later loops.</p>
+
+      <figure class="method-figure zoomable" data-caption="LoopZip pipeline diagram from the paper: visual candidate aggregation, cross-invocation token selection, and joint value correction.">
+        <img src="assets/method.png" loading="lazy" alt="LoopZip constructs a visual candidate pool, selects one token set using two calls, and updates retained visual values at the second call.">
+        <figcaption class="figure-bar">
+          <span>Full LoopZip architecture diagram from the paper</span>
+          <span class="zoom-hint" aria-hidden="true">Click to expand</span>
+        </figcaption>
+      </figure>
+
+      <div class="stages" id="stage-gallery">
+        <article class="stage aggregate">
+          <div class="stage-body">
+            <span class="stage-step">Stage 01</span>
+            <h3>Aggregate visual patches</h3>
+            <p>Keep high-attention patches and merge similar visual patches to build a compact candidate pool.</p>
+          </div>
+        </article>
+        <article class="stage select">
+          <div class="stage-body">
+            <span class="stage-step">Stage 02</span>
+            <h3>Select across calls</h3>
+            <p>Average instruction-to-visual attention from the first two calls of the shared layer and keep the top-scoring candidates.</p>
+          </div>
+        </article>
+        <article class="stage correct">
+          <div class="stage-body">
+            <span class="stage-step">Stage 03</span>
+            <h3>Correct retained values</h3>
+            <p>Jointly fit one value update ΔV to both original layer outputs, apply it at call 2, and shorten the sequence thereafter.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-band reveal" id="results">
+      <div class="section wrap">
+        <div class="results-head">
+          <div>
+            <p class="eyebrow">Benchmarks &amp; Efficiency</p>
+            <h2 class="section-title">Experimental results</h2>
+            <p class="section-lede">Evaluated across two looped vision-language models on 11 benchmarks spanning general VQA, OCR/charts, hallucination, and multimodal reasoning.</p>
+          </div>
+          <a class="chip-link" href="https://github.com/MAC-AutoML/LoopZip/blob/main/docs/results.md" target="_blank" rel="noopener">Full results ↗</a>
+        </div>
+
+        <div class="results-grid">
+          <figure class="paper-plot zoomable" data-caption="Paper overview figure: LoopVL-1B performance retention across 50%, 75%, and 87.5% pruning ratios and headline inference efficiency gains.">
+            <img src="assets/results.png" loading="lazy" alt="LoopVL-1B performance retention under 50%, 75%, and 87.5% pruning and headline efficiency gains">
+            <figcaption class="figure-bar">
+              <span>Performance under pruning · LoopVL-1B</span>
+              <span class="zoom-hint" aria-hidden="true">Click to expand</span>
+            </figcaption>
+          </figure>
+
+          <div class="results-aside">
+            <article class="result-panel">
+              <h3>Benchmark summary</h3>
+              <p>Avg. is the mean score across 11 benchmarks; Rel. Avg. is the mean per-benchmark retention relative to Vanilla.</p>
+              <div class="table-wrap" tabindex="0" role="region" aria-label="Average benchmark scores">
+                <table aria-label="Average benchmark scores">
+                  <thead><tr><th scope="col">Model</th><th scope="col">Pruning</th><th scope="col">Avg.</th><th scope="col">Rel. Avg.</th><th scope="col">vs. Best</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">LoopVL-1B</th><td>50%</td><td>59.02</td><td><strong>97.16%</strong></td><td><span class="gain-pill">+2.54%</span></td></tr>
+                    <tr><th scope="row">LoopVL-1B</th><td>75%</td><td>55.95</td><td><strong>92.07%</strong></td><td><span class="gain-pill">+4.46%</span></td></tr>
+                    <tr><th scope="row">LoopVL-1B</th><td>87.5%</td><td>51.09</td><td><strong>83.89%</strong></td><td><span class="gain-pill">+3.83%</span></td></tr>
+                    <tr><th scope="row">SenseNova-Loop-9B</th><td>50%</td><td>67.65</td><td><strong>96.02%</strong></td><td><span class="gain-pill">+2.04%</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="result-panel">
+              <h3>Inference efficiency</h3>
+              <p>LoopVL-1B at 87.5% pruning, 8,192 visual tokens, 32-token output on NVIDIA H20 96GB GPUs (vs. Vanilla per backend).</p>
+              <div class="table-wrap" tabindex="0" role="region" aria-label="Inference efficiency">
+                <table aria-label="Inference efficiency">
+                  <thead><tr><th scope="col">Framework</th><th scope="col">Speedup</th><th scope="col">Peak memory</th><th scope="col">Saved</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">HF Transformers</th><td><strong>2.01×</strong></td><td>3.94 GiB</td><td><span class="gain-pill">-58.98%</span></td></tr>
+                    <tr><th scope="row">vLLM</th><td><strong>2.47×</strong></td><td>4.02 GiB</td><td><span class="gain-pill">-58.41%</span></td></tr>
+                    <tr><th scope="row">SGLang</th><td><strong>2.02×</strong></td><td>4.02 GiB</td><td><span class="gain-pill">-58.36%</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="detailed-results">
+          <div class="tab-header">
+            <h3>Detailed benchmark breakdown &amp; ablation</h3>
+            <div class="bench-tabs" role="tablist" aria-label="Detailed benchmark tables">
+              <button type="button" role="tab" id="btab-0" aria-controls="bpanel-0" aria-selected="true">LoopVL-1B (50%)</button>
+              <button type="button" role="tab" id="btab-1" aria-controls="bpanel-1" aria-selected="false">SenseNova-Loop-9B (50%)</button>
+              <button type="button" role="tab" id="btab-2" aria-controls="bpanel-2" aria-selected="false">Component Ablation</button>
+            </div>
+          </div>
+
+          <div class="bench-panel" id="bpanel-0" role="tabpanel" aria-labelledby="btab-0">
+            <div class="table-wrap" tabindex="0" role="region" aria-label="LoopVL-1B benchmark scores">
+              <table class="highlight-cols" aria-label="LoopVL-1B benchmark scores">
+                <thead><tr><th scope="col">Method</th><th scope="col">MMStar</th><th scope="col">RWQA</th><th scope="col">VMCB</th><th scope="col">AI2D</th><th scope="col">ChartQA</th><th scope="col">HR4K</th><th scope="col">POPE</th><th scope="col">Hallus.</th><th scope="col">MMMU-P</th><th scope="col">MathVis</th><th scope="col">LogicV</th><th scope="col">Avg.</th><th scope="col">Rel. Avg.</th></tr></thead>
+                <tbody>
+                  <tr class="ref-row"><th scope="row">Vanilla</th><td>63.13</td><td>70.85</td><td>70.50</td><td>75.78</td><td>74.60</td><td>56.50</td><td>90.84</td><td>44.41</td><td>38.32</td><td>38.22</td><td>43.18</td><td>60.58</td><td>100.00%</td></tr>
+                  <tr><th scope="row">FastV</th><td>53.00</td><td>59.87</td><td>66.00</td><td>69.95</td><td>45.16</td><td>51.25</td><td>85.80</td><td>38.65</td><td>35.03</td><td>34.51</td><td>38.26</td><td>52.50</td><td>87.04%</td></tr>
+                  <tr><th scope="row">SparseVLM</th><td>54.60</td><td>58.69</td><td>65.30</td><td>70.01</td><td>48.48</td><td>51.62</td><td>85.69</td><td>38.45</td><td>35.90</td><td>34.41</td><td>37.81</td><td>52.81</td><td>87.53%</td></tr>
+                  <tr><th scope="row">CDPruner</th><td>56.07</td><td>67.06</td><td>68.20</td><td>73.41</td><td>49.04</td><td>52.62</td><td>89.56</td><td>38.86</td><td>35.49</td><td>32.43</td><td>37.14</td><td>54.53</td><td>89.59%</td></tr>
+                  <tr><th scope="row">VisionZip</th><td>59.40</td><td>68.37</td><td>68.20</td><td>73.51</td><td>60.20</td><td>57.00</td><td>90.78</td><td>43.54</td><td>37.17</td><td>36.15</td><td>36.02</td><td>57.30</td><td>94.44%</td></tr>
+                  <tr><th scope="row">VisionTrim</th><td>56.67</td><td>64.58</td><td>65.90</td><td>72.99</td><td>55.60</td><td>54.75</td><td>89.30</td><td>40.77</td><td>36.53</td><td>34.01</td><td>36.47</td><td>55.23</td><td>91.00%</td></tr>
+                  <tr><th scope="row">IVC-Prune</th><td>56.73</td><td>61.44</td><td>64.20</td><td>70.60</td><td>47.52</td><td>54.25</td><td>88.86</td><td>38.12</td><td>35.49</td><td>34.47</td><td>36.47</td><td>53.47</td><td>88.31%</td></tr>
+                  <tr><th scope="row">V2Drop</th><td>53.73</td><td>65.88</td><td>67.50</td><td>71.41</td><td>56.52</td><td>55.62</td><td>88.74</td><td>41.45</td><td>33.47</td><td>32.89</td><td>39.37</td><td>55.14</td><td>90.72%</td></tr>
+                  <tr><th scope="row">RESTORE</th><td>58.60</td><td>68.10</td><td>66.90</td><td>73.12</td><td>65.24</td><td>56.88</td><td>90.12</td><td>41.87</td><td>36.59</td><td>36.68</td><td>37.58</td><td>57.43</td><td>94.58%</td></tr>
+                  <tr><th scope="row">QViD</th><td>57.67</td><td>64.58</td><td>66.80</td><td>71.28</td><td>65.72</td><td>59.88</td><td>89.96</td><td>44.08</td><td>35.95</td><td>35.82</td><td>38.70</td><td>57.31</td><td>94.62%</td></tr>
+                  <tr class="loopzip-row"><th scope="row">LoopZip</th><td>59.73</td><td>69.28</td><td>70.20</td><td>74.77</td><td>69.92</td><td>57.62</td><td>90.80</td><td>43.64</td><td>36.99</td><td>36.48</td><td>39.82</td><td>59.02</td><td>97.16%</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="bench-panel" id="bpanel-1" role="tabpanel" aria-labelledby="btab-1" hidden>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="SenseNova-Loop-9B-Preview benchmark scores">
+              <table class="highlight-cols" aria-label="SenseNova-Loop-9B-Preview benchmark scores">
+                <thead><tr><th scope="col">Method</th><th scope="col">MMStar</th><th scope="col">RWQA</th><th scope="col">VMCB</th><th scope="col">AI2D</th><th scope="col">ChartQA</th><th scope="col">HR4K</th><th scope="col">POPE</th><th scope="col">Hallus.</th><th scope="col">MMMU-P</th><th scope="col">MathVis</th><th scope="col">LogicV</th><th scope="col">Avg.</th><th scope="col">Rel. Avg.</th></tr></thead>
+                <tbody>
+                  <tr class="ref-row"><th scope="row">Vanilla</th><td>70.60</td><td>72.42</td><td>84.50</td><td>86.24</td><td>85.16</td><td>77.00</td><td>87.56</td><td>58.28</td><td>47.98</td><td>40.79</td><td>61.74</td><td>70.21</td><td>100.00%</td></tr>
+                  <tr><th scope="row">FastV</th><td>58.00</td><td>69.15</td><td>74.70</td><td>77.59</td><td>56.24</td><td>76.38</td><td>85.46</td><td>51.45</td><td>39.02</td><td>34.44</td><td>37.36</td><td>59.98</td><td>84.85%</td></tr>
+                  <tr><th scope="row">SparseVLM</th><td>62.07</td><td>71.24</td><td>79.70</td><td>81.02</td><td>74.56</td><td>78.12</td><td>87.83</td><td>56.39</td><td>41.39</td><td>35.20</td><td>41.16</td><td>64.43</td><td>90.90%</td></tr>
+                  <tr><th scope="row">CDPruner</th><td>59.67</td><td>64.97</td><td>78.90</td><td>80.86</td><td>70.32</td><td>76.50</td><td>87.40</td><td>52.22</td><td>41.10</td><td>34.97</td><td>42.95</td><td>62.71</td><td>88.52%</td></tr>
+                  <tr><th scope="row">VisionZip</th><td>59.33</td><td>66.27</td><td>75.30</td><td>78.27</td><td>65.08</td><td>74.50</td><td>85.88</td><td>50.62</td><td>39.65</td><td>35.16</td><td>41.39</td><td>61.04</td><td>86.31%</td></tr>
+                  <tr><th scope="row">VisionTrim</th><td>58.13</td><td>67.45</td><td>78.30</td><td>79.86</td><td>71.64</td><td>75.50</td><td>86.24</td><td>53.95</td><td>40.69</td><td>35.03</td><td>44.52</td><td>62.85</td><td>88.80%</td></tr>
+                  <tr><th scope="row">IVC-Prune</th><td>60.13</td><td>71.63</td><td>79.30</td><td>79.86</td><td>63.76</td><td>75.50</td><td>87.27</td><td>52.56</td><td>42.72</td><td>34.38</td><td>42.51</td><td>62.69</td><td>88.68%</td></tr>
+                  <tr><th scope="row">V2Drop</th><td>62.73</td><td>70.85</td><td>80.00</td><td>81.57</td><td>79.72</td><td>76.38</td><td>88.11</td><td>54.80</td><td>43.06</td><td>38.09</td><td>44.07</td><td>65.40</td><td>92.54%</td></tr>
+                  <tr><th scope="row">RESTORE</th><td>65.47</td><td>71.50</td><td>80.20</td><td>81.93</td><td>80.80</td><td>77.12</td><td>87.93</td><td>57.36</td><td>44.34</td><td>37.30</td><td>46.09</td><td>66.37</td><td>93.98%</td></tr>
+                  <tr><th scope="row">QViD</th><td>62.13</td><td>70.33</td><td>78.30</td><td>79.44</td><td>70.52</td><td>76.25</td><td>87.49</td><td>54.15</td><td>41.68</td><td>35.56</td><td>44.07</td><td>63.63</td><td>90.00%</td></tr>
+                  <tr class="loopzip-row"><th scope="row">LoopZip</th><td>66.33</td><td>71.50</td><td>80.90</td><td>83.13</td><td>83.28</td><td>78.25</td><td>87.46</td><td>58.23</td><td>45.61</td><td>38.68</td><td>50.78</td><td>67.65</td><td>96.02%</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="bench-panel" id="bpanel-2" role="tabpanel" aria-labelledby="btab-2" hidden>
+            <p class="ablation-note">LoopVL-1B at <strong>87.5%</strong> average pruning. Avg. (3) averages MMStar accuracy, MMMU-Pro accuracy, and POPE F1.</p>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Component ablation scores">
+              <table class="highlight-cols" aria-label="Component ablation scores">
+                <thead><tr><th scope="col">Variant</th><th scope="col">MMStar</th><th scope="col">MMMU-Pro</th><th scope="col">POPE</th><th scope="col">Avg. (3)</th></tr></thead>
+                <tbody>
+                  <tr class="loopzip-row"><th scope="row">Full LoopZip</th><td>51.00</td><td>31.62</td><td>86.98</td><td>56.53</td></tr>
+                  <tr><th scope="row">Visual Aggregation Only</th><td>50.27</td><td>30.12</td><td>86.61</td><td>55.67</td></tr>
+                  <tr><th scope="row">w/o Visual Aggregation</th><td>40.80</td><td>30.40</td><td>78.08</td><td>49.76</td></tr>
+                  <tr><th scope="row">w/o Cross-Invocation Selection</th><td>48.33</td><td>31.21</td><td>86.79</td><td>55.45</td></tr>
+                  <tr><th scope="row">w/o Joint Fitting</th><td>47.93</td><td>30.81</td><td>86.76</td><td>55.17</td></tr>
+                  <tr><th scope="row">w/o Value Correction</th><td>48.00</td><td>31.21</td><td>86.61</td><td>55.28</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="paper-plots">
+          <figure class="paper-plot zoomable" data-caption="Paper efficiency figure: Prefill, decode, end-to-end latency, and peak GPU memory across Hugging Face Transformers, vLLM, and SGLang.">
+            <img src="assets/efficiency.png" loading="lazy" alt="Prefill, decode, end-to-end latency, and peak GPU memory across three inference frameworks">
+            <figcaption class="figure-bar">
+              <span>Paper efficiency · Latency &amp; memory breakdown</span>
+              <span class="zoom-hint" aria-hidden="true">Click to expand</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap citation reveal" id="citation">
+      <div>
+        <p class="eyebrow">Reference</p>
+        <h2 class="section-title">Citation</h2>
+        <p class="section-lede">LoopZip · arXiv:2611.22728. Please cite our preprint if you use LoopZip in your research.</p>
+      </div>
+      <div class="codebox">
+        <div class="codebox-top">
+          <span>loopzip.bib</span>
+          <button id="copy-citation" class="copy-btn" type="button" aria-live="polite" hidden>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span>Copy BibTeX</span>
+          </button>
+        </div>
+        <pre><code id="bibtex">@article{huang2026loopzip,
+  title   = {LoopZip: Visual Token Compression for Efficient Looped Vision-Language Models},
+  author  = {Huang, Weizhong and Liu, Zhicheng and Zhang, Yan and Chao, Fei and Zheng, Xiawu and Cao, Liujuan},
+  journal = {arXiv preprint arXiv:2611.22728},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2611.22728}
+}</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p class="footer-brand">LoopZip · Xiamen University</p>
+      <a href="https://arxiv.org/html/2611.22728v1" target="_blank" rel="noopener">Read the full study ↗</a>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Expanded figure preview">
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close preview">✕</button>
+      <img id="lightbox-img" src="" alt="">
+      <p id="lightbox-caption"></p>
+    </div>
+  </dialog>
+</body>
+</html>
